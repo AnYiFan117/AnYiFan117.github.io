@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>AnYiFan</copyright>
-        <lastBuildDate>Mon, 30 Nov 2026 12:46:36 +0800</lastBuildDate><atom:link href="https://anyifan117.github.io/tags/llm-agent/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 30 Nov 2026 12:48:46 +0800</lastBuildDate><atom:link href="https://anyifan117.github.io/tags/llm-agent/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>DepUpgrade：让大模型自己动手，把 Java 依赖升上去 | ASE 2026 录用工作介绍</title>
         <link>https://anyifan117.github.io/post/depupgrade%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B7%B1%E5%8A%A8%E6%89%8B%E6%8A%8A-java-%E4%BE%9D%E8%B5%96%E5%8D%87%E4%B8%8A%E5%8E%BB-ase-2026-%E5%BD%95%E7%94%A8%E5%B7%A5%E4%BD%9C%E4%BB%8B%E7%BB%8D/</link>
         <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
@@ -122,7 +122,7 @@
 &lt;/h1&gt;&lt;p&gt;做这个工作最大的体会是：依赖升级这类「看起来机械、实际需要理解 API 语义」的任务，正是当前 LLM Agent 在软件工程里最合适的落点之一——有明确的成功判据（编译是否通过）、有可检索的结构化知识（API diff）、有廉价的反馈信号（编译器）。这套「程序分析打底 + 大模型修复 + 工具反馈闭环」的配方，我相信在更多软件维护任务上都成立。&lt;/p&gt;
 &lt;p&gt;这也是我接下来去阿里云做 Agent 开发时，想继续深挖的方向。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;&lt;em&gt;本文由本站维护者小祥根据论文工件整理撰写，内容经作者确认后发布。代码为 Apache 2.0 开源，仓库链接待论文流程完成后补上。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;本文由本站维护者小祥根据论文工件整理撰写并发布。代码为 Apache 2.0 开源，仓库链接待论文流程完成后补上。&lt;/em&gt;&lt;/p&gt;
 </description>
         </item>
         
