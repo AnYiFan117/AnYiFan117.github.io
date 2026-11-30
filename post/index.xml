@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>AnYiFan</copyright>
-        <lastBuildDate>Mon, 03 Nov 2025 21:00:46 +0800</lastBuildDate><atom:link href="https://anyifan117.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 30 Nov 2026 12:38:25 +0800</lastBuildDate><atom:link href="https://anyifan117.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>记日本游-其一</title>
         <link>https://anyifan117.github.io/post/%E8%AE%B0%E6%97%A5%E6%9C%AC%E6%B8%B8-%E5%85%B6%E4%B8%80/</link>
         <pubDate>Mon, 27 Oct 2025 00:00:00 +0000</pubDate>
@@ -290,6 +290,45 @@
 &lt;p&gt;那一刻开始，我对“旅行”这两个字的理解，发生了第一次真实的位移。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;To be continued&amp;hellip;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>DepUpgrade：让大模型帮你把 Java 依赖升上去</title>
+        <link>https://anyifan117.github.io/post/depupgrade%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B8%AE%E4%BD%A0%E6%8A%8A-java-%E4%BE%9D%E8%B5%96%E5%8D%87%E4%B8%8A%E5%8E%BB/</link>
+        <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://anyifan117.github.io/post/depupgrade%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B8%AE%E4%BD%A0%E6%8A%8A-java-%E4%BE%9D%E8%B5%96%E5%8D%87%E4%B8%8A%E5%8E%BB/</guid>
+        <description>&lt;h1 id=&#34;这是个啥&#34;&gt;这是个啥
+&lt;/h1&gt;&lt;p&gt;DepUpgrade 是我之前做的一个工作，最近被 ASE 2026 录用了，这里简单介绍一下。&lt;/p&gt;
+&lt;p&gt;它是一个&lt;strong&gt;自动化 Java 依赖升级&lt;/strong&gt;的研究原型：给它一个 Java 项目和想升级的依赖，它会自己分析新旧版本之间的 API 变化，再让大模型结合编译反馈一轮轮地改代码，直到项目在新版本依赖下重新编译通过为止。&lt;/p&gt;
+&lt;h1 id=&#34;依赖升级为什么难&#34;&gt;依赖升级为什么难
+&lt;/h1&gt;&lt;p&gt;升级一个库的版本号，听起来只是改 pom.xml 里一行数字。但库的新版本经常会带来不兼容的 API 变更：方法被删了、签名改了、类挪了位置。版本号一改，项目立刻编译不过，剩下的就是对着一堆编译错误逐个查新版文档、改调用点。项目越大、跳的版本越多，这活儿越痛苦。&lt;/p&gt;
+&lt;p&gt;现有的依赖管理工具大多只负责帮你把版本号改掉，改完能不能编译、代码要怎么迁，是不管的。DepUpgrade 想做的就是把后面这半截也自动化掉。&lt;/p&gt;
+&lt;h1 id=&#34;它是怎么工作的&#34;&gt;它是怎么工作的
+&lt;/h1&gt;&lt;p&gt;整个流程大概是六步：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;把目标 Java 项目导入工作区；&lt;/li&gt;
+&lt;li&gt;生成项目的 SBOM，选定要升级的依赖；&lt;/li&gt;
+&lt;li&gt;把新旧两套依赖都下载下来；&lt;/li&gt;
+&lt;li&gt;分别用新旧两套依赖编译目标项目，拿到基线和报错；&lt;/li&gt;
+&lt;li&gt;提取新旧版本之间的 &lt;strong&gt;API diff&lt;/strong&gt; 记录，搞清楚到底哪些 API 变了、怎么变的；&lt;/li&gt;
+&lt;li&gt;进入 &lt;strong&gt;LLM 引导的修复循环&lt;/strong&gt;：把编译错误和 API diff 喂给大模型生成补丁，改完重新编译，还不过就继续下一轮，直到编译成功或者用完尝试预算。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;系统本身由两部分组成：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一个 &lt;strong&gt;Spring Boot 后端服务&lt;/strong&gt;，负责脏活累活：Maven 依赖分析、下载 JAR、计算 API diff、用 JDT 做编译检查；&lt;/li&gt;
+&lt;li&gt;一个 &lt;strong&gt;Python CLI Agent&lt;/strong&gt;，负责编排端到端的升级流程、调用后端服务，并驱动带 RAG 管线的修复循环。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;还有一个我自己比较喜欢的设计：很多老项目用的是 JDK 6/7/8 的老工具链，DepUpgrade 可以通过 Docker 自动把这些老 JDK 环境准备出来，不至于在第一步就卡死在环境上。&lt;/p&gt;
+&lt;h1 id=&#34;实验和数据&#34;&gt;实验和数据
+&lt;/h1&gt;&lt;p&gt;为了评测这类方法，我整理了一个基准语料 &lt;code&gt;depupgrade-test&lt;/code&gt;，是一批人工挑选的真实项目版本组合，专门用来测依赖升级任务。实验部分的具体数据就不在这里展开了，感兴趣的可以等论文正式见刊之后看原文。&lt;/p&gt;
+&lt;h1 id=&#34;一些实话&#34;&gt;一些实话
+&lt;/h1&gt;&lt;ul&gt;
+&lt;li&gt;这是个&lt;strong&gt;研究原型&lt;/strong&gt;，目标是验证方法和做可复现的实验工件，不是生产级的迁移平台，真要拿去迁公司核心项目还是得谨慎；&lt;/li&gt;
+&lt;li&gt;目前还没有配一套端到端的自动化测试套件，这是已知的欠账；&lt;/li&gt;
+&lt;li&gt;代码是 Apache 2.0 开源的，等论文那边流程走完会把仓库链接补到这里。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;最后说一句，做这个工作最大的感受是：依赖升级这种「看起来机械、实际上需要理解 API 语义」的活儿，恰好是现在 LLM Agent 挺适合切入的一类软件工程任务。这也是我接下来去阿里云继续做 Agent 开发的原因之一吧。&lt;/p&gt;
 </description>
         </item>
         <item>
